@@ -14,9 +14,11 @@ const gateway = config.gateway === 'zarinpal' ? new ZarinpalGateway(config.merch
 const log = (event: string, data: object) => console.log(JSON.stringify({ t: new Date().toISOString(), event, ...data }));
 const orders = new OrderService(db, gateway, { baseUrl: config.baseUrl, ttlMs: config.orderTtlMs, log });
 
-orders.recoverInterrupted();
-orders.expireStale();
-setInterval(() => orders.expireStale(), 60_000).unref();
+await orders.recoverInterrupted();
+await orders.expireStale();
+setInterval(() => {
+  void orders.expireStale().catch((error) => console.error(JSON.stringify({ level: 'error', error: String(error) })));
+}, 60_000).unref();
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const webRoot = path.resolve(here, here.includes('dist-server') ? '../../dist' : '../dist');

@@ -8,6 +8,16 @@ React + TypeScript storefront (Persian, RTL) with an Express/SQLite backend for 
     npm run build && npm start
 Development: `npm run dev` (use `PAYMENT_GATEWAY=mock` in `.env`; `?event=yalda|christmas|nowruz` forces an event in dev only).
 
+## Vercel
+The repository contains a Vercel Express entrypoint and build configuration. Configure the Vercel project with:
+- `DATABASE_URL` from a Neon/Vercel Postgres integration
+- `PUBLIC_BASE_URL` (or use Vercel's production URL)
+- `PAYMENT_GATEWAY=zarinpal`
+- `ZARINPAL_MERCHANT_ID`
+- `ZARINPAL_SANDBOX`
+
+The production function uses the external database. Local development and `npm start` continue to use `DB_PATH`.
+
 ## Payments (Zarinpal)
 1. In the Zarinpal panel register your site domain and copy the merchant id into `.env`.
 2. Callback address used by the shop: `<PUBLIC_BASE_URL>/api/payment/callback` (`npm run check:payment` prints it).

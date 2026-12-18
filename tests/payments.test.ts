@@ -23,7 +23,7 @@ describe('order creation', () => {
   it('prices come from the database, never from the client', async () => {
     const price = (db.prepare('SELECT price FROM products WHERE id=1').get() as { price: number }).price;
     const { token } = await svc.create({ items: [{ ...item(1, 0, 2, 2), price: 1 }], customer, total: 1 });
-    expect(svc.publicOrder(token)?.total).toBe(price * 2);
+    expect((await svc.publicOrder(token))?.total).toBe(price * 2);
   });
   it('reserves stock immediately', async () => {
     const before = qty(1, 0, 2);
@@ -64,14 +64,14 @@ describe('payment verification', () => {
     const a = authorityOf(token);
     expect(gw.submitCard(a, GOOD_CARD).ok).toBe(true);
     expect(await svc.settle(a, 'OK')).toMatchObject({ status: 'paid' });
-    expect(svc.publicOrder(token)).toMatchObject({ status: 'paid', refId: expect.any(String) });
+    expect(await svc.publicOrder(token)).toMatchObject({ status: 'paid', refId: expect.any(String) });
   });
   it('a forged "OK" callback without a real payment is rejected and stock is restored', async () => {
     const before = qty(1, 0, 2);
     const { token } = await svc.create({ items: [item(1, 0, 2)], customer });
     expect(await svc.settle(authorityOf(token), 'OK')).toMatchObject({ status: 'failed' });
     expect(qty(1, 0, 2)).toBe(before);
-    expect(svc.publicOrder(token)?.refId).toBeNull();
+    expect((await svc.publicOrder(token))?.refId).toBeNull();
   });
   it('an invalid card number never completes a payment', async () => {
     const { token } = await svc.create({ items: [item(1, 0, 2)], customer });
@@ -84,9 +84,9 @@ describe('payment verification', () => {
   it('replaying a successful callback does not charge or change anything twice', async () => {
     const { token } = await svc.create({ items: [item(1, 0, 2)], customer });
     const a = authorityOf(token); gw.submitCard(a, GOOD_CARD);
-    await svc.settle(a, 'OK'); const after = qty(1, 0, 2); const ref = svc.publicOrder(token)?.refId;
+    await svc.settle(a, 'OK'); const after = qty(1, 0, 2); const ref = (await svc.publicOrder(token))?.refId;
     expect((await svc.settle(a, 'OK')).status).toBe('paid');
-    expect(qty(1, 0, 2)).toBe(after); expect(svc.publicOrder(token)?.refId).toBe(ref);
+    expect(qty(1, 0, 2)).toBe(after); expect((await svc.publicOrder(token))?.refId).toBe(ref);
   });
   it('simultaneous callbacks verify exactly once', async () => {
     const { token } = await svc.create({ items: [item(1, 0, 2)], customer });
@@ -115,7 +115,7 @@ describe('payment verification', () => {
     const a1 = authorityOf((await svc.create({ items: [item(1, 0, 2)], customer })).token);
     const t2 = (await svc.create({ items: [alt()], customer })).token;
     gw.submitCard(a1, GOOD_CARD); await svc.settle(a1, 'OK');
-    expect(svc.publicOrder(t2)?.status).toBe('pending');
+    expect((await svc.publicOrder(t2))?.status).toBe('pending');
   });
   it('unknown authorities are ignored', async () => {
     expect(await svc.settle('NOSUCHAUTHORITY123', 'OK')).toEqual({ status: 'unknown' });
@@ -125,9 +125,9 @@ describe('payment verification', () => {
     const t1 = (await svc.create({ items: [item(1, 0, 2)], customer })).token;
     const t2 = (await svc.create({ items: [alt()], customer })).token;
     gw.submitCard(authorityOf(t2), GOOD_CARD); await svc.settle(authorityOf(t2), 'OK');
-    expect(svc.expireStale(Date.now() + 3600_000)).toBe(1);
-    expect(svc.publicOrder(t1)?.status).toBe('expired'); expect(qty(1, 0, 2)).toBe(before);
-    expect(svc.publicOrder(t2)?.status).toBe('paid');
+    expect(await svc.expireStale(Date.now() + 3600_000)).toBe(1);
+    expect((await svc.publicOrder(t1))?.status).toBe('expired'); expect(qty(1, 0, 2)).toBe(before);
+    expect((await svc.publicOrder(t2))?.status).toBe('paid');
   });
   it('a gateway outage at verification keeps the order recoverable (no stock loss, no false success)', async () => {
     const { token } = await svc.create({ items: [item(1, 0, 2)], customer });
@@ -201,14 +201,14 @@ describe('HTTP layer', () => {
 });
 
 describe('accounts', () => {
-  it('registers, logs in with the right password only, and logs out', () => {
+  it('registers, logs in with the right password only, and logs out', async () => {
     const auth = new AuthService(db);
-    const r = auth.register({ name: 'مریم احمدی', mobile: '۰۹۱۲۱۱۱۲۲۲۲', password: 'secret-pass-1' });
-    expect(auth.user(r.token)?.mobile).toBe('09121112222');
-    expect(() => auth.register({ name: 'مریم احمدی', mobile: '09121112222', password: 'secret-pass-1' })).toThrow();
-    expect(() => auth.login({ mobile: '09121112222', password: 'wrong-pass-123' })).toThrow();
-    const l = auth.login({ mobile: '09121112222', password: 'secret-pass-1' });
-    auth.logout(l.token); expect(auth.user(l.token)).toBeNull();
-    expect(() => auth.register({ name: 'علی', mobile: '09121112223', password: 'short' })).toThrow();
+    const r = await auth.register({ name: 'مریم احمدی', mobile: '۰۹۱۲۱۱۱۲۲۲۲', password: 'secret-pass-1' });
+    expect((await auth.user(r.token))?.mobile).toBe('09121112222');
+    await expect(auth.register({ name: 'مریم احمدی', mobile: '09121112222', password: 'secret-pass-1' })).rejects.toThrow();
+    await expect(auth.login({ mobile: '09121112222', password: 'wrong-pass-123' })).rejects.toThrow();
+    const l = await auth.login({ mobile: '09121112222', password: 'secret-pass-1' });
+    await auth.logout(l.token); expect(await auth.user(l.token)).toBeNull();
+    await expect(auth.register({ name: 'علی', mobile: '09121112223', password: 'short' })).rejects.toThrow();
   });
 });

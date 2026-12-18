@@ -8,4 +8,9 @@ describe('configuration safety', () => {
   it('requires https in production', () => expect(() => loadConfig({ ...prod, PUBLIC_BASE_URL: 'http://shop.example.ir' })).toThrow());
   it('requires a merchant id for Zarinpal', () => expect(() => loadConfig({ ...prod, ZARINPAL_MERCHANT_ID: '' })).toThrow());
   it('keeps order expiry longer than the gateway session', () => expect(() => loadConfig({ ...prod, ORDER_TTL_MINUTES: '5' })).toThrow());
+  it('uses the Vercel production URL and requires a database URL', () => {
+    const vercel = { ...prod, VERCEL: '1', PUBLIC_BASE_URL: undefined, VERCEL_PROJECT_PRODUCTION_URL: 'shop.example.ir', DATABASE_URL: 'postgresql://user:pass@host/db' };
+    expect(loadConfig(vercel).baseUrl).toBe('https://shop.example.ir');
+    expect(() => loadConfig({ ...vercel, DATABASE_URL: undefined })).toThrow(/DATABASE_URL/);
+  });
 });

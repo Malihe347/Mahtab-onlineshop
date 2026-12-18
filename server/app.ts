@@ -55,16 +55,20 @@ export function createApp({ config, gateway, orders, auth, webRoot }: Deps) {
   api.use(express.json({ limit: '20kb' }));
 
   api.get('/health', (_req, res) => res.json({ ok: true }));
-  api.get('/catalog', (_req, res) => res.json(orders.catalog()));
+  api.get('/catalog', async (_req, res, next) => {
+    try { res.json(await orders.catalog()); } catch (e) { next(e); }
+  });
 
   api.post('/orders', rateLimit({ windowMs: 10 * 60_000, limit: 12, standardHeaders: true, legacyHeaders: false, message: { error: 'rate_limited', message: 'تعداد درخواست‌ها زیاد است؛ کمی بعد دوباره تلاش کنید.' } }), async (req, res, next) => {
     try { res.status(201).json(await orders.create(req.body)); } catch (e) { next(e); }
   });
 
-  api.get('/orders/:token', (req, res) => {
+  api.get('/orders/:token', async (req, res, next) => {
     if (!TOKEN.test(req.params.token)) return res.status(404).json({ error: 'not_found' });
-    const o = orders.publicOrder(req.params.token);
-    return o ? res.json(o) : res.status(404).json({ error: 'not_found' });
+    try {
+      const o = await orders.publicOrder(req.params.token);
+      return o ? res.json(o) : res.status(404).json({ error: 'not_found' });
+    } catch (e) { next(e); }
   });
 
   // The bank sends the customer here. Nothing in this request is trusted: we only learn *which*
@@ -82,10 +86,18 @@ export function createApp({ config, gateway, orders, auth, webRoot }: Deps) {
   const cookie = (res: Response, token: string, maxAge: number) =>
     res.append('Set-Cookie', `sid=${token}; Max-Age=${maxAge}; Path=/; HttpOnly; SameSite=Lax${config.env === 'production' ? '; Secure' : ''}`);
   const authLimit = rateLimit({ windowMs: 10 * 60_000, limit: 20, standardHeaders: true, legacyHeaders: false, message: { error: 'rate_limited', message: 'تلاش‌های زیاد؛ کمی بعد دوباره امتحان کنید.' } });
-  api.get('/auth/me', (req, res) => res.json({ user: auth.user(sid(req)) }));
-  api.post('/auth/register', authLimit, (req, res, next) => { try { const r = auth.register(req.body); cookie(res, r.token, 2_592_000); res.status(201).json({ user: r.user }); } catch (e) { next(e); } });
-  api.post('/auth/login', authLimit, (req, res, next) => { try { const r = auth.login(req.body); cookie(res, r.token, 2_592_000); res.json({ user: r.user }); } catch (e) { next(e); } });
-  api.post('/auth/logout', (req, res) => { auth.logout(sid(req)); cookie(res, '', 0); res.json({ ok: true }); });
+  api.get('/auth/me', async (req, res, next) => {
+    try { res.json({ user: await auth.user(sid(req)) }); } catch (e) { next(e); }
+  });
+  api.post('/auth/register', authLimit, async (req, res, next) => {
+    try { const r = await auth.register(req.body); cookie(res, r.token, 2_592_000); res.status(201).json({ user: r.user }); } catch (e) { next(e); }
+  });
+  api.post('/auth/login', authLimit, async (req, res, next) => {
+    try { const r = await auth.login(req.body); cookie(res, r.token, 2_592_000); res.json({ user: r.user }); } catch (e) { next(e); }
+  });
+  api.post('/auth/logout', async (req, res, next) => {
+    try { await auth.logout(sid(req)); cookie(res, '', 0); res.json({ ok: true }); } catch (e) { next(e); }
+  });
   app.use('/api', api);
 
   /* ---------- development bank simulator ---------- */
@@ -108,10 +120,12 @@ export function createApp({ config, gateway, orders, auth, webRoot }: Deps) {
 
   /* ---------- crawlers ---------- */
   app.get('/robots.txt', (_req, res) => res.type('text/plain').send(`User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /payment/\nSitemap: ${config.baseUrl}/sitemap.xml\n`));
-  app.get('/sitemap.xml', (_req, res) => {
-    const cat = orders.catalog();
+  app.get('/sitemap.xml', async (_req, res, next) => {
+    try {
+    const cat = await orders.catalog();
     const urls = ['/', '/products', '/secure', '/about', ...cat.categories.map((c) => `/category/${c.slug}`)];
     res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${config.baseUrl}${u === '/' ? '/' : u}</loc></url>`).join('\n')}\n</urlset>\n`);
+    } catch (e) { next(e); }
   });
 
   /* ---------- web app ---------- */
@@ -120,14 +134,16 @@ export function createApp({ config, gateway, orders, auth, webRoot }: Deps) {
     const template = fs.readFileSync(indexFile, 'utf8').replace(/<title>.*?<\/title>/s, ''); // the real title is injected per page
     app.use('/assets', express.static(path.join(webRoot, 'assets'), { immutable: true, maxAge: '1y', index: false }));
     app.use(express.static(webRoot, { maxAge: '7d', index: false, setHeaders: (res, p) => { if (/\.(woff2)$/.test(p)) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable'); } }));
-    app.get('*', (req, res) => {
-      const catalog = orders.catalog();
+    app.get('*', async (req, res, next) => {
+      try {
+      const catalog = await orders.catalog();
       const meta = metaFor(req.path, catalog, config.baseUrl);
       const data = JSON.stringify(catalog).replace(/</g, '\\u003c');
       const html = template
         .replace('<!--app-head-->', renderHead(meta, config.baseUrl))
         .replace('<!--app-data-->', `<script type="application/json" id="catalog-data">${data}</script>`);
       res.status(meta.status ?? 200).set('Cache-Control', 'no-cache').type('html').send(html);
+      } catch (e) { next(e); }
     });
   }
 

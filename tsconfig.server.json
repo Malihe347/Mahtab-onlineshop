@@ -4,5 +4,5 @@
     "outDir": "dist-server", "rootDir": ".", "resolveJsonModule": true, "esModuleInterop": true, "types": ["node"],
     "noUnusedLocals": true, "noUnusedParameters": true
   },
-  "include": ["server", "shared"]
+  "include": ["api", "server", "shared"]
 }

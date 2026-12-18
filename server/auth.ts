@@ -20,29 +20,50 @@ const check = (pw: string, stored: string) => {
 
 export class AuthService {
   constructor(private readonly db: Db) {}
-  register(input: unknown) {
+  async register(input: unknown) {
     const d = registerSchema.parse(input);
     try {
-      const r = this.db.prepare('INSERT INTO users (name,mobile,password_hash,created_at) VALUES (?,?,?,?)').run(d.name, d.mobile, hash(d.password), Date.now());
-      return this.open(Number(r.lastInsertRowid), { id: Number(r.lastInsertRowid), name: d.name, mobile: d.mobile });
-    } catch { throw new AppError(409, 'exists', 'با این شماره قبلاً ثبت‌نام شده است'); }
+      const r = await this.db.execute(
+        'INSERT INTO users (name,mobile,password_hash,created_at) VALUES (?,?,?,?) RETURNING id',
+        [d.name, d.mobile, hash(d.password), Date.now()],
+      );
+      const id = Number(r.lastInsertRowid);
+      return await this.open(id, { id, name: d.name, mobile: d.mobile });
+    } catch (error) {
+      if (isUniqueViolation(error)) throw new AppError(409, 'exists', 'با این شماره قبلاً ثبت‌نام شده است');
+      throw error;
+    }
   }
-  login(input: unknown) {
+  async login(input: unknown) {
     const d = loginSchema.parse(input);
-    const u = this.db.prepare('SELECT id,name,mobile,password_hash FROM users WHERE mobile = ?').get(d.mobile) as (SessionUser & { password_hash: string }) | undefined;
+    const u = (await this.db.query<SessionUser & { password_hash: string }>(
+      'SELECT id,name,mobile,password_hash FROM users WHERE mobile = ?',
+      [d.mobile],
+    ))[0];
     // same work and same message whether or not the account exists
     const ok = check(d.password, u?.password_hash ?? `${'0'.repeat(32)}:${'0'.repeat(128)}`);
     if (!u || !ok) throw new AppError(401, 'bad_credentials', 'شماره موبایل یا رمز عبور اشتباه است');
-    return this.open(u.id, { id: u.id, name: u.name, mobile: u.mobile });
+    return await this.open(u.id, { id: u.id, name: u.name, mobile: u.mobile });
   }
-  private open(id: number, user: SessionUser) {
+  private async open(id: number, user: SessionUser) {
     const token = crypto.randomBytes(32).toString('base64url');
-    this.db.prepare('INSERT INTO sessions VALUES (?,?,?)').run(sha(token), id, Date.now() + SESSION_MS);
+    await this.db.execute('INSERT INTO sessions VALUES (?,?,?)', [sha(token), id, Date.now() + SESSION_MS]);
     return { token, user };
   }
-  user(token: string | undefined): SessionUser | null {
+  async user(token: string | undefined): Promise<SessionUser | null> {
     if (!token) return null;
-    return (this.db.prepare('SELECT u.id,u.name,u.mobile FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?').get(sha(token), Date.now()) as SessionUser | undefined) ?? null;
+    return (await this.db.query<SessionUser>(
+      'SELECT u.id,u.name,u.mobile FROM sessions s JOIN users u ON u.id=s.user_id WHERE s.token_hash=? AND s.expires_at>?',
+      [sha(token), Date.now()],
+    ))[0] ?? null;
   }
-  logout(token: string | undefined) { if (token) this.db.prepare('DELETE FROM sessions WHERE token_hash = ?').run(sha(token)); }
+  async logout(token: string | undefined) {
+    if (token) await this.db.execute('DELETE FROM sessions WHERE token_hash = ?', [sha(token)]);
+  }
+}
+
+function isUniqueViolation(error: unknown): boolean {
+  if (typeof error !== 'object' || error === null) return false;
+  const code = 'code' in error ? String(error.code) : '';
+  return code === '23505' || code === 'SQLITE_CONSTRAINT_UNIQUE';
 }

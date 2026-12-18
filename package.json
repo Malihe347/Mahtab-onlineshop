@@ -20,6 +20,7 @@
   "dependencies": {
     "@fontsource/cormorant-garamond": "^5.1.0",
     "@fontsource/vazirmatn": "^5.1.0",
+    "@neondatabase/serverless": "^1.0.0",
     "better-sqlite3": "^11.0.0",
     "compression": "^1.7.4",
     "dotenv": "^16.4.5",
