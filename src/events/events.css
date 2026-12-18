@@ -1,0 +1,14 @@
+/* Shared by all seasonal events: welcome overlay and the effects layer */
+.evo{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;outline:none;background:radial-gradient(circle at 50% 45%,#8d1d31,#3a0813 72%)}
+.evo.on{display:flex;flex-direction:column;opacity:1}
+.evo.out{opacity:0;transition:opacity .4s}
+.evo img{max-width:none}
+.evo .gx{position:relative;z-index:2;text-align:center;color:#fff}
+.evo .gx h2{font-size:clamp(26px,5vw,44px);font-weight:800;margin:6px 0;transition:opacity .3s}
+.evo .gx p{opacity:.9;animation:evt-pulse 2s ease-in-out infinite;transition:opacity .3s}
+.evo.open .gx h2,.evo.open .gx p{opacity:0;animation:none}
+@keyframes evt-pulse{50%{opacity:.5}}
+.evfx{position:fixed;inset:0;z-index:90;pointer-events:none;overflow:hidden;transition:opacity .35s}
+.evfx.off{opacity:0}
+.evfx img{position:absolute;top:0;height:auto;max-width:none;object-fit:contain;will-change:transform}
+@media (prefers-reduced-motion:reduce){.evo .gx p{animation:none}}

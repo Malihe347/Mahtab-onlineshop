@@ -1,0 +1,5 @@
+node_modules
+dist
+dist-server
+data/*.db*
+.env

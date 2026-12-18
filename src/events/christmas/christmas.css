@@ -1,0 +1,16 @@
+body.christmas{--brown:#1f5a3a;--dark:#143d27;--sand:#e3eee6;--accent:#b3261e;--hero:#e8f0ea;--bg:#f8fbf8;--hb1:#3a8559;--hb2:#143d27}
+.evo.x-christmas{background:radial-gradient(circle at 50% 40%,#1f6b45,#0a2617 74%)}
+.evo .santa{position:absolute;top:0;max-width:none;object-fit:contain;animation:xmas-swing 3.4s ease-in-out infinite;will-change:transform;filter:drop-shadow(0 18px 24px #0006)}
+.evfx .santa{position:absolute;animation:xmas-swing 3.4s ease-in-out infinite}
+.evo.open .santa{animation:xmas-pull .75s cubic-bezier(.5,0,.8,.4) forwards}
+.evo .cn{position:absolute;bottom:-2%;height:min(52vh,420px);width:auto;object-fit:contain;filter:drop-shadow(0 14px 24px #0008);transition:opacity .4s}
+.evo .cn.l{left:4%;transform:rotate(-14deg)}
+.evo .cn.r{right:4%;transform:scaleX(-1) rotate(-14deg)}
+.evo.open .cn{opacity:0}
+.evo .gx.xg{position:absolute;bottom:9%;left:0;right:0}
+.evfx .cf{top:-22%;width:auto;animation:xmas-cane linear both}
+.evfx i.flake{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.9;animation:xmas-snow linear both;will-change:transform}
+@keyframes xmas-swing{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+@keyframes xmas-pull{to{transform:translateY(-135%) rotate(0)}}
+@keyframes xmas-cane{0%{transform:translate3d(0,0,0) rotate(var(--r0,0deg))}100%{transform:translate3d(var(--dx,30px),135vh,0) rotate(var(--r1,300deg))}}
+@keyframes xmas-snow{to{transform:translate3d(var(--dx,0),108vh,0)}}

@@ -1,0 +1,1090 @@
+{
+ "categories": [
+  {
+   "slug": "dresses",
+   "title": "پیراهن"
+  },
+  {
+   "slug": "pants",
+   "title": "شلوار"
+  },
+  {
+   "slug": "skirts",
+   "title": "دامن"
+  },
+  {
+   "slug": "blouses",
+   "title": "بلوز"
+  },
+  {
+   "slug": "coats",
+   "title": "پالتو"
+  },
+  {
+   "slug": "manteaus",
+   "title": "مانتو"
+  },
+  {
+   "slug": "sets",
+   "title": "ست"
+  }
+ ],
+ "products": [
+  {
+   "id": 1,
+   "category": "dresses",
+   "name": "پیراهن میدی کرم دکمه‌دار",
+   "price": 2450000,
+   "description": "پیراهن میدی با شانه‌های ساختارمند، دکمه‌های طلایی و چاک کناری؛ مناسب محیط کار و مهمانی.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "کرم",
+     "hex": "#eadfce",
+     "image": {
+      "src": "/images/products/p01-0.webp",
+      "small": "/images/products/p01-0-sm.webp",
+      "width": 633,
+      "height": 844
+     }
+    },
+    {
+     "name": "صورتی",
+     "hex": "#e8b9bd",
+     "image": {
+      "src": "/images/products/p01-1.webp",
+      "small": "/images/products/p01-1-sm.webp",
+      "width": 633,
+      "height": 844
+     }
+    },
+    {
+     "name": "مشکی",
+     "hex": "#26211f",
+     "image": {
+      "src": "/images/products/p01-2.webp",
+      "small": "/images/products/p01-2-sm.webp",
+      "width": 633,
+      "height": 844
+     }
+    }
+   ],
+   "stock": [
+    [
+     1,
+     0,
+     5,
+     4
+    ],
+    [
+     4,
+     3,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     5,
+     4
+    ]
+   ]
+  },
+  {
+   "id": 2,
+   "category": "dresses",
+   "name": "پیراهن مجلسی مشکی کلوش",
+   "price": 1890000,
+   "description": "پیراهن کلوش با بالاتنه فیت و دامن پلیسه؛ انتخابی شیک برای مجالس و دورهمی‌ها.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "مشکی",
+     "hex": "#26211f",
+     "image": {
+      "src": "/images/products/p02-0.webp",
+      "small": "/images/products/p02-0-sm.webp",
+      "width": 517,
+      "height": 900
+     }
+    },
+    {
+     "name": "سبز زمردی",
+     "hex": "#1f6b55",
+     "image": {
+      "src": "/images/products/p02-1.webp",
+      "small": "/images/products/p02-1-sm.webp",
+      "width": 517,
+      "height": 900
+     }
+    },
+    {
+     "name": "عنابی",
+     "hex": "#6e1f33",
+     "image": {
+      "src": "/images/products/p02-2.webp",
+      "small": "/images/products/p02-2-sm.webp",
+      "width": 517,
+      "height": 900
+     }
+    }
+   ],
+   "stock": [
+    [
+     2,
+     1,
+     0,
+     5
+    ],
+    [
+     5,
+     4,
+     3,
+     2
+    ],
+    [
+     2,
+     1,
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "id": 3,
+   "category": "dresses",
+   "name": "پیراهن ساتن بلند شنل‌دار",
+   "price": 3250000,
+   "description": "پیراهن ساتن بلند با شنل نرم و چاک کناری؛ مخصوص شب‌های خاص و مراسم رسمی.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "کرم شامپاینی",
+     "hex": "#eadcc3",
+     "image": {
+      "src": "/images/products/p03-0.webp",
+      "small": "/images/products/p03-0-sm.webp",
+      "width": 503,
+      "height": 900
+     }
+    },
+    {
+     "name": "صورتی پودری",
+     "hex": "#dba9ae",
+     "image": {
+      "src": "/images/products/p03-1.webp",
+      "small": "/images/products/p03-1-sm.webp",
+      "width": 503,
+      "height": 900
+     }
+    },
+    {
+     "name": "سبز روشن",
+     "hex": "#a6c982",
+     "image": {
+      "src": "/images/products/p03-2.webp",
+      "small": "/images/products/p03-2-sm.webp",
+      "width": 503,
+      "height": 900
+     }
+    }
+   ],
+   "stock": [
+    [
+     3,
+     2,
+     1,
+     0
+    ],
+    [
+     0,
+     5,
+     4,
+     3
+    ],
+    [
+     3,
+     2,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": 4,
+   "category": "pants",
+   "name": "شلوار پارچه‌ای دمپا پلیسه‌دار",
+   "price": 1850000,
+   "description": "شلوار پارچه‌ای کمر بلند با پایین‌پای گشاد و پلیسه‌های جلو؛ راحت، شیک و مناسب استایل روزمره.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "ذغالی",
+     "hex": "#3a3b3d",
+     "image": {
+      "src": "/images/products/p04-0.webp",
+      "small": "/images/products/p04-0-sm.webp",
+      "width": 506,
+      "height": 900
+     }
+    },
+    {
+     "name": "کرم",
+     "hex": "#eadfcb",
+     "image": {
+      "src": "/images/products/p04-1.webp",
+      "small": "/images/products/p04-1-sm.webp",
+      "width": 506,
+      "height": 900
+     }
+    }
+   ],
+   "stock": [
+    [
+     4,
+     3,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     5,
+     4
+    ]
+   ]
+  },
+  {
+   "id": 5,
+   "category": "pants",
+   "name": "شلوار هارم کتان کرم",
+   "price": 1650000,
+   "description": "شلوار هارم کتان با کمر پهن و پایین‌پای جمع؛ سبک، خنک و راحت.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "کرم",
+     "hex": "#eee6d6",
+     "image": {
+      "src": "/images/products/p05-0.webp",
+      "small": "/images/products/p05-0-sm.webp",
+      "width": 490,
+      "height": 900
+     }
+    }
+   ],
+   "stock": [
+    [
+     5,
+     4,
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "id": 6,
+   "category": "pants",
+   "name": "شلوار پارچه‌ای پلیسه‌دار طوسی روشن",
+   "price": 1950000,
+   "description": "شلوار پارچه‌ای پلیسه‌دار با پایین‌پای گشاد و کمر بلند؛ ست عالی با کمربند چرمی.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "طوسی روشن",
+     "hex": "#bdb6a6",
+     "image": {
+      "src": "/images/products/p06-0.webp",
+      "small": "/images/products/p06-0-sm.webp",
+      "width": 600,
+      "height": 900
+     }
+    }
+   ],
+   "stock": [
+    [
+     0,
+     5,
+     4,
+     3
+    ]
+   ]
+  },
+  {
+   "id": 7,
+   "category": "pants",
+   "name": "شلوار کاپری ساپورت مشکی",
+   "price": 750000,
+   "description": "شلوار کاپری کشی با کمر بلند و چاک کوچک کنار پاچه؛ فیت و راحت.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "مشکی",
+     "hex": "#1c1c1c",
+     "image": {
+      "src": "/images/products/p07-0.webp",
+      "small": "/images/products/p07-0-sm.webp",
+      "width": 640,
+      "height": 853
+     }
+    }
+   ],
+   "stock": [
+    [
+     1,
+     0,
+     5,
+     4
+    ]
+   ]
+  },
+  {
+   "id": 8,
+   "category": "pants",
+   "name": "شلوار پارچه‌ای دمپا با بند کمر",
+   "price": 1850000,
+   "description": "شلوار دمپا با پلیسه‌های جلو و بند ظریف روی کمر؛ مینیمال و شیک.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "بژ",
+     "hex": "#cfc6b6",
+     "image": {
+      "src": "/images/products/p08-0.webp",
+      "small": "/images/products/p08-0-sm.webp",
+      "width": 520,
+      "height": 900
+     }
+    }
+   ],
+   "stock": [
+    [
+     2,
+     1,
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "id": 9,
+   "category": "skirts",
+   "name": "دامن مینی چرم مشکی",
+   "price": 1350000,
+   "description": "دامن مینی چرم‌مانند با کمر بلند و برش ساده؛ ست عالی با ژاکت بافت و بوت بلند.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "مشکی",
+     "hex": "#1c1a19",
+     "image": {
+      "src": "/images/products/p09-0.webp",
+      "small": "/images/products/p09-0-sm.webp",
+      "width": 603,
+      "height": 900
+     }
+    }
+   ],
+   "stock": [
+    [
+     3,
+     2,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": 10,
+   "category": "skirts",
+   "name": "دامن مینی پلیسه طوسی",
+   "price": 1150000,
+   "description": "دامن مینی پلیسه با کمربند؛ مناسب پاییز و زمستان، ست با یقه‌اسکی و بوت.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "طوسی زغالی",
+     "hex": "#4a4745",
+     "image": {
+      "src": "/images/products/p10-0.webp",
+      "small": "/images/products/p10-0-sm.webp",
+      "width": 507,
+      "height": 900
+     }
+    }
+   ],
+   "stock": [
+    [
+     4,
+     3,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": 11,
+   "category": "blouses",
+   "name": "ژاکت بافت یقه‌زیپی سرمه‌ای",
+   "price": 1650000,
+   "description": "ژاکت بافت اورسایز با یقه نیم‌زیپ؛ ست راحت با پیراهن راه‌راه و شلوار پارچه‌ای.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "سرمه‌ای",
+     "hex": "#1d2a4a",
+     "image": {
+      "src": "/images/products/p11-0.webp",
+      "small": "/images/products/p11-0-sm.webp",
+      "width": 600,
+      "height": 900
+     }
+    }
+   ],
+   "stock": [
+    [
+     5,
+     4,
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "id": 12,
+   "category": "blouses",
+   "name": "سویشرت نیم‌زیپ سفید",
+   "price": 1450000,
+   "description": "سویشرت اورسایز با چاپ ظریف و یقه نیم‌زیپ؛ مناسب استایل روزمره.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "سفید",
+     "hex": "#f5f2ec",
+     "image": {
+      "src": "/images/products/p12-0.webp",
+      "small": "/images/products/p12-0-sm.webp",
+      "width": 640,
+      "height": 849
+     }
+    }
+   ],
+   "stock": [
+    [
+     0,
+     5,
+     4,
+     3
+    ]
+   ]
+  },
+  {
+   "id": 13,
+   "category": "blouses",
+   "name": "پلیور کرم طرح‌دار",
+   "price": 1550000,
+   "description": "پلیور بافت نرم با چاپ تصویری؛ ست شیک با پیراهن سفید زیر آن.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "کرم",
+     "hex": "#efe6d2",
+     "image": {
+      "src": "/images/products/p13-0.webp",
+      "small": "/images/products/p13-0-sm.webp",
+      "width": 600,
+      "height": 900
+     }
+    }
+   ],
+   "stock": [
+    [
+     1,
+     0,
+     5,
+     4
+    ]
+   ]
+  },
+  {
+   "id": 14,
+   "category": "blouses",
+   "name": "کت کوتاه پشمی کرم",
+   "price": 2350000,
+   "description": "کت کوتاه پشمی با دکمه‌های درشت و آستین‌های گشاد؛ مناسب فصل‌های سرد.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "کرم",
+     "hex": "#eadfce",
+     "image": {
+      "src": "/images/products/p14-0.webp",
+      "small": "/images/products/p14-0-sm.webp",
+      "width": 600,
+      "height": 900
+     }
+    }
+   ],
+   "stock": [
+    [
+     2,
+     1,
+     0,
+     5
+    ]
+   ]
+  },
+  {
+   "id": 15,
+   "category": "blouses",
+   "name": "ژاکت جیر زیتونی",
+   "price": 2150000,
+   "description": "ژاکت جیر کوتاه با یقه و زیپ؛ رنگ زیتونی و برش اسپرت.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "زیتونی",
+     "hex": "#6f7248",
+     "image": {
+      "src": "/images/products/p15-0.webp",
+      "small": "/images/products/p15-0-sm.webp",
+      "width": 630,
+      "height": 900
+     }
+    }
+   ],
+   "stock": [
+    [
+     3,
+     2,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": 16,
+   "category": "blouses",
+   "name": "ژاکت جیر کوتاه بژ",
+   "price": 1950000,
+   "description": "ژاکت جیر کوتاه با جیب‌های بزرگ و دکمه‌های مشکی؛ مینیمال و گرم.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "بژ",
+     "hex": "#dccdb0",
+     "image": {
+      "src": "/images/products/p16-0.webp",
+      "small": "/images/products/p16-0-sm.webp",
+      "width": 600,
+      "height": 900
+     }
+    }
+   ],
+   "stock": [
+    [
+     4,
+     3,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": 17,
+   "category": "coats",
+   "name": "پالتو کشمیر",
+   "price": 1990000,
+   "description": "پارچه باکیفیت، دوخت دقیق و رنگ‌بندی ملایم؛ مناسب استفاده روزانه و مهمانی.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "عنابی",
+     "hex": "#7a2a3a",
+     "image": null
+    },
+    {
+     "name": "مشکی",
+     "hex": "#26211f",
+     "image": null
+    },
+    {
+     "name": "سفید",
+     "hex": "#fbfaf8",
+     "image": null
+    }
+   ],
+   "stock": [
+    [
+     5,
+     4,
+     3,
+     2
+    ],
+    [
+     2,
+     1,
+     0,
+     5
+    ],
+    [
+     5,
+     4,
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "id": 18,
+   "category": "coats",
+   "name": "پالتو دو‌ردیف",
+   "price": 2190000,
+   "description": "پارچه باکیفیت، دوخت دقیق و رنگ‌بندی ملایم؛ مناسب استفاده روزانه و مهمانی.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "کرم",
+     "hex": "#e9dfd3",
+     "image": null
+    },
+    {
+     "name": "صورتی",
+     "hex": "#e8b9bd",
+     "image": null
+    }
+   ],
+   "stock": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ]
+   ]
+  },
+  {
+   "id": 19,
+   "category": "manteaus",
+   "name": "مانتو بلند کیمونویی قهوه‌ای",
+   "price": 2750000,
+   "description": "مانتو بلند و آزاد با آستین‌های گشاد و پارچه روان؛ ست شیک با شلوار پارچه‌ای.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "قهوه‌ای",
+     "hex": "#8c6f5a",
+     "image": {
+      "src": "/images/products/p19-0.webp",
+      "small": "/images/products/p19-0-sm.webp",
+      "width": 507,
+      "height": 900
+     }
+    },
+    {
+     "name": "مشکی",
+     "hex": "#2a2a28",
+     "image": {
+      "src": "/images/products/p19-1.webp",
+      "small": "/images/products/p19-1-sm.webp",
+      "width": 507,
+      "height": 900
+     }
+    },
+    {
+     "name": "آبی",
+     "hex": "#355c94",
+     "image": {
+      "src": "/images/products/p19-2.webp",
+      "small": "/images/products/p19-2-sm.webp",
+      "width": 507,
+      "height": 900
+     }
+    },
+    {
+     "name": "سبز",
+     "hex": "#5f9a4a",
+     "image": {
+      "src": "/images/products/p19-3.webp",
+      "small": "/images/products/p19-3-sm.webp",
+      "width": 507,
+      "height": 900
+     }
+    }
+   ],
+   "stock": [
+    [
+     1,
+     0,
+     5,
+     4
+    ],
+    [
+     4,
+     3,
+     2,
+     1
+    ],
+    [
+     1,
+     0,
+     5,
+     4
+    ],
+    [
+     4,
+     3,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": 20,
+   "category": "manteaus",
+   "name": "مانتو کت اورسایز بژ",
+   "price": 2450000,
+   "description": "مانتو کت اورسایز با شانه‌های ساختارمند و جیب‌های کاربردی؛ مناسب محیط کار و رفت‌وآمد روزانه.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "بژ",
+     "hex": "#cdb391",
+     "image": {
+      "src": "/images/products/p20-0.webp",
+      "small": "/images/products/p20-0-sm.webp",
+      "width": 640,
+      "height": 787
+     }
+    },
+    {
+     "name": "مشکی",
+     "hex": "#33332f",
+     "image": {
+      "src": "/images/products/p20-1.webp",
+      "small": "/images/products/p20-1-sm.webp",
+      "width": 640,
+      "height": 787
+     }
+    },
+    {
+     "name": "سبز",
+     "hex": "#7fb35a",
+     "image": {
+      "src": "/images/products/p20-2.webp",
+      "small": "/images/products/p20-2-sm.webp",
+      "width": 640,
+      "height": 787
+     }
+    },
+    {
+     "name": "صورتی",
+     "hex": "#c78fa6",
+     "image": {
+      "src": "/images/products/p20-3.webp",
+      "small": "/images/products/p20-3-sm.webp",
+      "width": 640,
+      "height": 787
+     }
+    }
+   ],
+   "stock": [
+    [
+     2,
+     1,
+     0,
+     5
+    ],
+    [
+     5,
+     4,
+     3,
+     2
+    ],
+    [
+     2,
+     1,
+     0,
+     5
+    ],
+    [
+     5,
+     4,
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "id": 21,
+   "category": "sets",
+   "name": "ست سویشرت و شلوار نیم‌زیپ کرم",
+   "price": 2450000,
+   "description": "ست سویشرت نیم‌زیپ و شلوار اسپرت پشمی؛ گرم، نرم و راحت برای روزهای سرد.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "کرم",
+     "hex": "#ece5d6",
+     "image": {
+      "src": "/images/products/p21-0.webp",
+      "small": "/images/products/p21-0-sm.webp",
+      "width": 506,
+      "height": 900
+     }
+    }
+   ],
+   "stock": [
+    [
+     3,
+     2,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "id": 22,
+   "category": "sets",
+   "name": "ست بافت کرکی طوسی",
+   "price": 3150000,
+   "description": "ست پلیور یقه‌اسکی با برش مورب و شلوار دمپا از بافت کرکی؛ شیک و گرم.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "طوسی",
+     "hex": "#85827f",
+     "image": {
+      "src": "/images/products/p22-0.webp",
+      "small": "/images/products/p22-0-sm.webp",
+      "width": 640,
+      "height": 883
+     }
+    }
+   ],
+   "stock": [
+    [
+     4,
+     3,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "id": 23,
+   "category": "sets",
+   "name": "ست سویشرت و شلوار نیم‌زیپ طوسی ملانژ",
+   "price": 2350000,
+   "description": "ست سویشرت اورسایز و شلوار جاگر با کش پایین‌پا؛ مناسب استایل روزمره.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "طوسی ملانژ",
+     "hex": "#d6d6d4",
+     "image": {
+      "src": "/images/products/p23-0.webp",
+      "small": "/images/products/p23-0-sm.webp",
+      "width": 507,
+      "height": 900
+     }
+    }
+   ],
+   "stock": [
+    [
+     5,
+     4,
+     3,
+     2
+    ]
+   ]
+  },
+  {
+   "id": 24,
+   "category": "sets",
+   "name": "ست بلوز و شلوار راه‌راه سفید",
+   "price": 2250000,
+   "description": "ست بلوز نیم‌زیپ و شلوار دمپا از پارچه راه‌راه نرم؛ ظاهری مرتب و راحت.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "سفید",
+     "hex": "#f4f1ea",
+     "image": {
+      "src": "/images/products/p24-0.webp",
+      "small": "/images/products/p24-0-sm.webp",
+      "width": 640,
+      "height": 853
+     }
+    }
+   ],
+   "stock": [
+    [
+     0,
+     5,
+     4,
+     3
+    ]
+   ]
+  },
+  {
+   "id": 25,
+   "category": "sets",
+   "name": "ست پلیور و شلوار بافت یقه‌هفت کرم",
+   "price": 2650000,
+   "description": "ست پلیور یقه‌هفت و شلوار بافت دمپا؛ سبک، گرم و ساده.",
+   "sizes": [
+    "S",
+    "M",
+    "L",
+    "XL"
+   ],
+   "colors": [
+    {
+     "name": "کرم",
+     "hex": "#efe8da",
+     "image": {
+      "src": "/images/products/p25-0.webp",
+      "small": "/images/products/p25-0-sm.webp",
+      "width": 600,
+      "height": 900
+     }
+    }
+   ],
+   "stock": [
+    [
+     1,
+     0,
+     5,
+     4
+    ]
+   ]
+  }
+ ]
+}

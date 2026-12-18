@@ -1,0 +1,69 @@
+/* Small refinements on top of the base stylesheet: focus states, tap targets, small screens. */
+h1{font-size:34px;font-weight:600;text-align:center}
+.sec h1{margin:0}
+.result .sub{max-width:520px;margin-inline:auto}
+.checkout{grid-template-columns:1fr;padding:30px;max-width:460px}
+.err{color:#b91c1c;font-size:12px;margin:-6px 0 8px}
+.ph span{font-size:15px;opacity:.55;font-weight:600}
+.cat .im .ph{font-size:16px}
+.cat .im img{object-position:center 28%}
+.drawer:not(.on){visibility:hidden;transition:transform .3s,visibility 0s .3s}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pc:focus-visible{outline-offset:3px}
+.sw button{width:36px;height:36px}
+.ar,.x{min-width:40px;min-height:40px}
+.pc .add{min-height:40px}
+@media (max-width:600px){
+  .grid4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .sec{padding:44px 4vw}
+  .cats h2,.sec h2,h1{font-size:26px}
+  .pc .in{padding:10px}
+  .nm2{font-size:14px}
+  .pc .add{font-size:12px}
+  .top{flex-direction:column;align-items:center;gap:0;text-align:center}
+  .modal{max-height:94vh}
+  .inf{padding:22px!important}
+  .toast{max-width:calc(100vw - 32px);text-align:center}
+}
+@media (max-width:380px){
+  .logo{font-size:20px}
+  .cartbtn{padding:5px 10px;font-size:13px}
+  header{padding:10px 4vw}
+  .hero2 .glass{font-size:11.5px;padding:8px 10px}
+}
+
+/* header: logo on one side, icons on the other; categories in their own strip below */
+header{padding:12px 5vw;gap:12px}
+.hicons{flex:0 0 auto}
+.hicons{display:flex;gap:10px}
+.hicons button{position:relative;width:44px;height:44px;border-radius:50%;border:1px solid var(--sand);display:flex;align-items:center;justify-content:center;transition:.2s}
+.hicons button:hover{color:var(--accent);border-color:var(--accent)}
+.hicons b{position:absolute;top:-4px;left:-4px;min-width:20px;height:20px;border-radius:10px;background:var(--accent);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.catrow{display:flex;flex-wrap:wrap;gap:20px 22px;justify-content:center;padding:6px 0 12px}
+.catc{flex:0 0 auto;width:104px;text-align:center;font-size:14px;font-weight:600}
+.catc .im{width:96px;height:96px;margin:0 auto 8px;border-radius:50%;overflow:hidden;background:var(--sand);border:2px solid var(--sand);transition:.2s}
+.catc:hover .im{border-color:var(--accent);transform:translateY(-3px)}
+.catc .im img{object-position:center 25%}
+.shead{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:22px;gap:12px}
+.shead h2{font-size:28px;font-weight:600}
+.shead a{color:var(--accent);font-size:14px;white-space:nowrap}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+.tabs button{flex:1;padding:8px;border-bottom:2px solid var(--sand)}
+.tabs button.on{border-color:var(--accent);color:var(--accent);font-weight:600}
+footer{display:block}
+.frow{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+.legal{margin-top:24px;padding-top:16px;border-top:1px solid #ffffff2e;text-align:center;font-size:12px;opacity:.85}
+footer a:hover{text-decoration:underline}
+@media (max-width:600px){.shead h2{font-size:22px}.catc{width:88px}.catc .im{width:80px;height:80px}}
+.shead a{color:#8a6246;padding:6px 2px}
+footer .frow a{display:inline-block;padding:4px 0}
+@media (max-width:600px){.catrow{gap:16px 10px}.catc{width:calc((100% - 20px) / 3)}.catc .im{width:min(84px,22vw);height:min(84px,22vw)}}
+
+/* desktop only: centered product card text, slightly larger */
+@media (min-width:1025px){
+  .pc .in{text-align:center}
+  .dots2{justify-content:center}
+  .nm2{font-size:16.5px}
+  .pc .pr{font-size:17px}
+  .pc .add{font-size:14px}
+}

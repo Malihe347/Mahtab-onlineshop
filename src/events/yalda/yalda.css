@@ -1,0 +1,16 @@
+body.yalda{--brown:#7a1f2b;--dark:#5a0f1c;--sand:#f1dcdc;--accent:#b8323f;--hero:#f5e4e4;--bg:#fdf6f5;--hb1:#a53546;--hb2:#4a0f1a}
+.evo .box{perspective:700px;font-size:0;padding:24px 40px;animation:yalda-bob 1.6s ease-in-out infinite}
+.evo.open .box{animation:yalda-pop .75s cubic-bezier(.3,.7,.2,1) forwards}
+.g3{display:block;width:120px;height:120px;position:relative;transform-style:preserve-3d;animation:yalda-spin 7s linear infinite}
+.g3 i{position:absolute;inset:0;background:linear-gradient(90deg,transparent 40%,#f1cf6a 40% 60%,transparent 60%),linear-gradient(0deg,transparent 40%,#f1cf6a 40% 60%,transparent 60%),linear-gradient(135deg,#b3243a,#7a1325);box-shadow:inset 0 0 18px #0005}
+.evo .pm{position:absolute;bottom:-3%;width:min(34vw,360px);height:auto;object-fit:contain;filter:drop-shadow(0 18px 30px #0007);transition:opacity .4s}
+.evo .pm.l{left:3%;transform:rotate(-8deg)}
+.evo .pm.r{right:3%;transform:scaleX(-1) rotate(-8deg)}
+.evo.open .pm{opacity:0}
+.evfx .fs{transform:translate3d(0,-100%,0);animation:yalda-strip linear both}
+.evfx .sd{top:-10%;opacity:0;animation:yalda-seed linear both}
+@keyframes yalda-bob{50%{transform:translateY(-12px) rotate(3deg)}}
+@keyframes yalda-pop{to{transform:scale(2.2);opacity:0}}
+@keyframes yalda-spin{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+@keyframes yalda-strip{from{transform:translate3d(0,-100%,0)}to{transform:translate3d(0,100vh,0)}}
+@keyframes yalda-seed{0%{transform:translate3d(0,0,0) rotate(0);opacity:0}12%{opacity:1}100%{transform:translate3d(34px,118vh,0) rotate(320deg);opacity:1}}
