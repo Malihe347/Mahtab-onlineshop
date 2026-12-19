@@ -59,10 +59,13 @@ footer a:hover{text-decoration:underline}
 footer .frow a{display:inline-block;padding:4px 0}
 @media (max-width:600px){.catrow{gap:16px 10px}.catc{width:calc((100% - 20px) / 3)}.catc .im{width:min(84px,22vw);height:min(84px,22vw)}}
 
-/* desktop only: centered product card text, slightly larger */
-@media (min-width:1025px){
-  .pc .in{text-align:center}
-  .dots2{justify-content:center}
+.pc .in{text-align:center}
+.dots2{justify-content:center}
+
+/* tablet and laptop: center product-card rows and slightly enlarge their text */
+@media (min-width:601px){
+  .grid4:has(>.pc){display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+  .grid4:has(>.pc)>.pc{flex:0 0 213px}
   .nm2{font-size:16.5px}
   .pc .pr{font-size:17px}
   .pc .add{font-size:14px}

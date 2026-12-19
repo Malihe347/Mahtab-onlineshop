@@ -27,7 +27,7 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
-      <div className="top"><span>ارسال رایگان برای خریدهای بالای ۲ میلیون تومان</span><span>بازگشت کالا تا ۷ روز</span></div>
+      <div className="top"><span>ارسال رایگان برای خریدهای بالای 10 میلیون تومان</span></div>
       <Header />
       <main>
         <Suspense fallback={null}>

@@ -13,9 +13,9 @@ export default function Home() {
       <section className="hero2" aria-label="معرفی">
         <h1 className="sr">فروشگاه پوشاک زنانه مَهتاب</h1>
         <div className="word" dir="ltr" aria-hidden="true">STYLE</div>
-        <img className="model" src="/images/hero-model.webp" width={366} height={778} alt="مدل با کت و دامن کرم" fetchPriority="high" decoding="async" />
+        <img className="model" src="/images/hero-model.webp" width={366} height={778} alt="مدل با کت و دامن کرم" fetchpriority="high" decoding="async" />
         <div className="glass">
-          <div><b>ارسال رایگان</b><small>برای خریدهای بالای ۲ میلیون تومان</small></div>
+          <div><b>ارسال رایگان</b><small>برای خریدهای بالای 10 میلیون تومان</small></div>
           <div><b>پرداخت امن</b><small>درگاه معتبر و رمزگذاری‌شده</small></div>
           <div><b>کالکشن‌های جدید</b><small>طرح‌های تازه هر هفته</small></div>
           <div><b>پشتیبانی ۲۴ ساعته</b><small>همیشه در کنار شما</small></div>
